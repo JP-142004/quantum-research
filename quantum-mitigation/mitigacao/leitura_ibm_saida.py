@@ -107,8 +107,8 @@ def figura(res, caminho):
             ax.errorbar(i + 0.1, x['ajustado']['valor'], yerr=x['ajustado']['ep'], fmt='o', color='#008675', capsize=3,
                         label='ajustado (calibração por qubit)' if i == 0 else None)
         ax.axhline(1, color='gray', ls='--', lw=1)
-        ax.set(title=f'GHZ conectado, {indicador}', ylabel='Indicador (ideal = 1)', xticks=range(len(chaves)),
-               xticklabels=[f'{n} qubits\n{_dia(s)}' for s, n in chaves])
+        ax.set(title=f'GHZ conectado, {indicador}', ylabel='Indicador (ideal = 1)', xticks=range(len(chaves)))
+        ax.set_xticklabels([f'{n} qubits · {_dia(s)[:5]}' for s, n in chaves], rotation=35, ha='right', fontsize=8)
     eixos[0].legend(fontsize=8)
     fig.tight_layout()
     _salvar(fig, caminho)

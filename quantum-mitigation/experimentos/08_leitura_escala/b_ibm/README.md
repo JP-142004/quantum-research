@@ -1,16 +1,16 @@
 # Experimento 8, parte B · Na IBM, em 10 e 20 qubits, a calibração por qubit leva os indicadores perto do ideal?
 
-**Estado em 22 de novembro de 2026:** plano, critérios, receita e código de análise prontos e testados com o simulador. **Nada foi enviado à IBM**: a máquina onde o código foi escrito não tem a conta IBM, então o envio é feito pelo Luiz (ver *Como executar*). Cada envio precisa da confirmação dele (`ENVIAR`) depois de conferir o saldo de tempo do plano.
+**Estado em 26 de novembro de 2026:** executado em 3 sessões, nos dias 23, 24 e 25 de novembro de 2026, no `ibm_fez` (a **conta e a instância da IBM são novas**, diferentes das dos experimentos 1 a 4). Cada circuito foi medido 1.000 vezes por sessão. O job e a hora de cada sessão estão em `dados/*/ficha.json`. Cada envio teve a confirmação do Luiz no chat, depois de ele conferir o saldo de tempo do plano.
 
 ## Resposta curta
 
-*A escrever depois da execução.*
+**Em 10 qubits, a calibração por qubit cumpriu o que definimos antes, com uma ressalva. Em 20 qubits, não.** O GHZ conectado melhorou nos dois tamanhos e nas 3 sessões, e os erros conjuntos entre qubits não foram rejeitados em nenhum caso. Em 10 qubits, os controles ficaram a até 2 erros padrão de 1 nas 3 sessões. Em 20 qubits, passaram em só 1 de 3, e o PZ ajustado ficou em cerca de 0,78, longe de 1. A verificação de dependência do estado dos vizinhos ficou **inconclusiva nas 6 comparações**: nenhuma diferença foi encontrada, mas também não foi mostrada a ausência. Independência **não rejeitada** não é independência confirmada.
 
 ## Pergunta
 
 Em 20 qubits a matriz completa de calibração não existe (seriam 2²⁰ calibrações). A calibração por qubit é o que cabe. Com ela, o GHZ conectado de 10 e de 20 qubits fica perto do ideal? E a hipótese de que cada qubit lê sem influência dos vizinhos aguenta?
 
-## Como será feito (plano)
+## Como foi feito (plano e execução)
 
 - **Computador:** `ibm_fez`, como nos experimentos 1 a 4. **3 sessões em dias diferentes**, como no 4.
 - **Em cada sessão e para n = 10 e n = 20:** GHZ conectado em Z e em X; **4 calibrações**: `00…0`, `11…1`, `0101…` e `1010…`; 4 controles independentes (zeros e uns em Z; todos em `+` e todos em `+` com o qubit 0 em `−`, em X). 10 circuitos por tamanho, 20 por sessão, 20.000 medidas por sessão.
@@ -76,7 +76,7 @@ A análise para se calibrações e circuitos de um tamanho usarem qubits diferen
 
 ## Resultado
 
-*Ainda não há sessões da IBM. As tabelas abaixo são geradas por `analisar.py` quando houver dados e ficam vazias até lá.*
+Computador `ibm_fez`; sessões de 23, 24 e 25 de novembro de 2026. **Observado** é a contagem direta; **ajustado** é a estimativa depois da calibração por qubit, e o ajustado "(2 estados)" usa só `00…0` e `11…1`, e o "(4 estados)" usa também `0101…` e `1010…`. As tabelas saem dos dados por `analisar.py`. Antes de cada envio, o ensaio `--verificar --online` mostrou que, em cada tamanho, o GHZ, as calibrações e os controles usam os mesmos qubits físicos, e que esses qubits foram os mesmos nas 3 sessões (10 qubits: 0 a 6, 16, 22 e 23; 20 qubits: 0 a 8, 16, 17, 20 a 26, 36 e 37). O GHZ conectado tem 9 portas de 2 qubits em 10 qubits e 19 em 20.
 
 **Erros conjuntos (verificação 2).**
 
@@ -129,6 +129,10 @@ A análise para se calibrações e circuitos de um tamanho usarem qubits diferen
 | 2026-11-25_ibm_fez | 20 | CX | 0,4640 ± 0,0280 | 0,7853 ± 0,0506 | 0,321 [0,272; 0,376] | 0,7914 ± 0,0495 |
 <!-- /TABELA:ghz -->
 
+![GHZ conectado de 10 e de 20 qubits, observado e ajustado, em cada sessão](resultados/ghz_10_e_20_qubits.png)
+
+*Cada ponto é um indicador em uma sessão, com um erro padrão. Quadrado vazado: observado. Círculo cheio verde: ajustado pela calibração por qubit. Linha tracejada: o ideal, 1.*
+
 **Controles independentes.**
 
 <!-- TABELA:controles -->
@@ -169,19 +173,48 @@ A análise para se calibrações e circuitos de um tamanho usarem qubits diferen
 | 20 | não rejeitada / não rejeitada / não rejeitada | inconclusivo / inconclusivo / inconclusivo | sim / sim / sim | não / sim / não |
 <!-- /TABELA:criterios -->
 
-## Conclusão e Próximo passo
+## Conclusão
 
-*Depois dos dados.*
+**Contra cada critério definido antes do envio:**
+
+| Critério | 10 qubits | 20 qubits |
+| --- | --- | --- |
+| Erros conjuntos não rejeitados | **atendido** nas 3 sessões | **atendido** nas 3 sessões |
+| Dependência dos vizinhos dentro de ±0,02 | **não atendido**: inconclusivo nas 3 | **não atendido**: inconclusivo nas 3 |
+| GHZ ajustado mais perto de 1 (PZ e CX) | **atendido** nas 3 | **atendido** nas 3 |
+| Controles a até 2 erros padrão de 1 | **atendido** nas 3 | **não atendido**: só 1 de 3 sessões |
+
+1. **O GHZ melhorou em todos os casos.** O ganho (ajustado menos observado) teve o intervalo de 95% acima de zero nos 12 casos (2 tamanhos × 2 indicadores × 3 sessões). Em 10 qubits, o PZ foi de 0,78 a 0,81 para 0,899 a 0,920 e o CX de 0,66 a 0,74 para 0,892 a 0,989. Em 20 qubits, o PZ foi de 0,53 a 0,62 para 0,780 a 0,789, e o CX de 0,44 a 0,52 para 0,785 a 0,990.
+2. **O que sobra depois do ajuste cresce com o tamanho.** O PZ ajustado foi de 0,953 em 5 qubits (experimento 4) para cerca de 0,91 em 10 e cerca de 0,78 em 20, com 4, 9 e 19 portas CX. É coerente com o erro das portas, o mesmo padrão que o [experimento 5](../../05_validacao_simulada/README.md) mostra no simulador, mas estes dados não medem o erro das portas à parte, e a causa não é identificada.
+3. **O CX de 20 qubits tem pouca precisão:** 0,867 ± 0,049, 0,990 ± 0,070 e 0,785 ± 0,051 nas três sessões. A diferença entre sessões é do tamanho do erro padrão, então o CX de 20 qubits não permite dizer se o GHZ de 20 qubits chega perto do ideal.
+4. **Os controles de 20 qubits.** Reprovaram em duas sessões, por pouco: o `++…+` em X ficou a −2,1 erros padrão de 1 no dia 23, e o `11…1` em Z a cerca de −2,0 no dia 25. Os controles em X de 20 qubits (2 por sessão) ficaram abaixo de 1 em 5 dos 6 casos (de 0,954 a 0,980). Os controles em X têm profundidade 7, contra 1 ou 2 em Z, e a calibração não corrige o erro dessas portas, mas os dados não separam essa explicação de outras.
+5. **Erros conjuntos: nenhum sinal.** Em 12 verificações (3 sessões × 2 tamanhos × zeros e uns), o p-valor foi de 0,065 a 0,981, e nenhum ficou abaixo de 0,06. A verificação detecta correlações grandes: no piloto, o simulador com correlação de 0,03 por par deu p = 0,001. Com as taxas de erro reais de 0,7% a 2,4% por qubit, **não rejeitar não prova que não há correlação pequena**.
+6. **Dependência dos vizinhos: nenhuma diferença encontrada, mas nada mostrado.** Das 180 comparações (uma por qubit e por estado, em 3 sessões), 157 ficaram equivalentes e 23, inconclusivas. Nenhuma deu "diferente". A maior diferença pontual foi 0,026 (20 qubits, dia 24); as demais, até 0,018. Alguns qubits aparecem como inconclusivos em várias sessões: a posição 3 em 10 qubits nas três sessões, e a 16 em 20 qubits nas três.
+7. **As calibrações `0101…` e `1010…` pouco mudaram o resultado.** O ajustado com 4 estados difere do com 2 estados em no máximo 0,020 (CX de 20 qubits, dia 23), e em geral em menos de 0,01.
+
+**Limites.**
+- Em 20 qubits não há a matriz completa como referência. A conferência é só pelos controles e pelas verificações de independência, que é mais fraca que a do [experimento 7](../../07_leitura_fatorizada/README.md).
+- A margem de ±0,02 continua **sem justificativa científica**, como no experimento 7.
+- Um computador e três dias seguidos. A conta e a instância da IBM mudaram em relação aos experimentos 1 a 4.
+- A verificação de dependência dos vizinhos não foi testada em simulador: o simulador não tem erro que dependa do estado dos vizinhos.
+- Os valores ajustados são estimativas, e podem passar de 1 ou ficar abaixo de 0 em alguma componente (quasiprobabilidades). Não recortamos.
+
+## Próximo passo
+
+- **Justificar a margem de ±0,02 com os orientadores.** Ela decide se "inconclusivo" na dependência dos vizinhos pode virar "equivalente".
+- **Ver se a posição 3 de 10 qubits e a 16 de 20 qubits** coincidem com os qubits físicos que já erram mais (o qubit 3 foi o pior leitor nos experimentos 2 e 4).
+- **Se a dependência dos vizinhos importar:** mais medidas de calibração dos mesmos estados estreitariam os intervalos. Seria um experimento novo na IBM, só com a aprovação do Luiz.
+- **Os controles em X de 20 qubits** pedem uma repetição com mais medidas, para ver se ficar abaixo de 1 é um padrão ou flutuação.
 
 ## Arquivos
 
 | Arquivo | Para que serve |
 | --- | --- |
-| `experimento.py` | A receita, pronta para `python rodar.py 08b --verificar` (local, não envia). |
+| `experimento.py` | A receita. `python rodar.py 08b --verificar` confere os circuitos sem enviar nada. |
 | `analisar.py` | Analisa as sessões da IBM (10 e 20 qubits) e gera `resultados/` e as tabelas deste relatório. Código em `mitigacao/leitura_ibm.py` e `leitura_ibm_saida.py`. |
-| `dados/AAAA-MM-DD_ibm_fez/` | Uma pasta por sessão (ainda não existem). **Não se edita.** |
+| `dados/AAAA-MM-DD_ibm_fez/` | Uma pasta por sessão (23, 24 e 25 de novembro): ficha, circuitos e contagens. **Não se edita.** |
 | `piloto.py` | Teste prévio da verificação de independência com dados que já existem. Gera `resultados/piloto_independencia.md` e `.json`. |
-| `resultados/` | Saída do `piloto.py`. Ainda não há resultados da IBM. |
+| `resultados/` | `resultados_ibm.json` (todos os números), `tabelas_ibm.md`, `ghz_10_e_20_qubits.png`, e a saída do `piloto.py`. Refeitos com `analisar.py`. |
 
 **Execução:** IBM (`ibm_fez`). **Nada é enviado sem `--enviar` e sem a confirmação do Luiz.**
 

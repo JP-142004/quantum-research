@@ -6,14 +6,14 @@ Os computadores quânticos atuais cometem erros: o resultado de um circuito se a
 
 ## Estado atual
 
-Esta é a **segunda versão**, reconstruída do zero para ser mais simples e para crescer. A primeira versão ficou guardada na marca `mitigation-antiga` do Git. Todos os seis experimentos **já foram executados e analisados**: os quatro da IBM (`ibm_fez`), em 3 sessões nos dias 8, 9 e 10 de novembro de 2026, e os dois de simulação.
+Esta é a **segunda versão**, reconstruída do zero para ser mais simples e para crescer. A primeira versão ficou guardada na marca `mitigation-antiga` do Git. Os oito experimentos **já foram executados e analisados**: os quatro primeiros da IBM (`ibm_fez`), em 3 sessões nos dias 8, 9 e 10 de novembro de 2026, os dois de simulação, a comparação de modelos de leitura com os dados do experimento 4 (7) e a calibração por qubit em 10 e 20 qubits, no simulador e na IBM em 3 sessões nos dias 23, 24 e 25 de novembro (8).
 
-O circuito de teste é o **estado GHZ**, porque sua resposta ideal é conhecida. Seguem-se seis experimentos, quatro em computadores da IBM e dois em simulação, com três técnicas: circuito com menos portas, calibração de leitura e extrapolação a ruído zero. Depois entram outras técnicas (twirling, desacoplamento dinâmico, PEC) e outros circuitos.
+O circuito de teste é o **estado GHZ**, porque sua resposta ideal é conhecida. Seguem-se oito experimentos, em computadores da IBM, em simulação e em análise local, com três técnicas: circuito com menos portas, calibração de leitura (completa e por qubit) e extrapolação a ruído zero. Depois entram outras técnicas (twirling, desacoplamento dinâmico, PEC) e outros circuitos.
 
 ## Por onde começar
 
 1. [fundamentos](fundamentos/README.md): a teoria, explicada do zero.
-2. [experimentos](experimentos/README.md): o plano dos seis experimentos, na ordem em que as perguntas surgem.
+2. [experimentos](experimentos/README.md): o plano dos oito experimentos, na ordem em que as perguntas surgem.
 
 ## Pastas
 

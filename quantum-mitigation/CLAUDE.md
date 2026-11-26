@@ -58,12 +58,13 @@ Comandos do projeto (a partir de `quantum-mitigation/`): `python rodar.py NN --v
 
 Um circuito novo precisa declarar `EXEMPLOS` (lista de `(n, variante)`) no módulo dele: os testes o percorrem sozinhos. Arquivos de código ficam com até cerca de 150 linhas.
 
-## Estado em 10 de novembro de 2026
+## Estado em 26 de novembro de 2026
 
 - **Todas as fases de execução estão prontas.** Os experimentos 1 a 4 rodaram na IBM (`ibm_fez`) em **3 sessões, nos dias 8, 9 e 10 de novembro**, e os experimentos 5 e 6 rodaram no simulador. Todos têm dados em `dados/`, resultados gerados em `resultados/` e relatório com Resultado, Conclusão e Próximo passo.
 - **Critérios de sucesso** (confirmados pelo Luiz antes da primeira sessão): experimento 3, mesmo sinal nas 3 sessões; experimento 4, ajustado mais perto de 1 nas 3 sessões com o intervalo do ganho acima de zero. Ambos foram cumpridos.
 - A análise (`rodar.py NN --analisar`, módulos `analise`, `validacao`, `tabelas`, `graficos`, `graficos_ibm`, `resultados`) foi validada contra a referência exata do simulador e depois usada nos dados reais da IBM.
 - Cada sessão fica registrada com job, hora, qubits e opções na `ficha.json`. O compilador gerou os mesmos circuitos nas 3 sessões dos experimentos 1, 3 e 4.
-- **Pendências:** revisão final dos relatórios pelo Luiz, a reunião com os professores e decidir se vale um experimento novo (por exemplo, GHZ conectado em tamanhos maiores, ou ZNE na IBM). O modelo de leitura `fatorizado` está implementado e o **experimento 7** (comparação dos três modelos de leitura, só com dados do experimento 4) tem os números gerados; o relatório está escrito (conclusão geral inconclusiva), falta a justificativa científica da margem de ±0,02 com os orientadores. O **experimento 8** está dividido em `a_simulador` (feita: 10 qubits, erro de leitura conhecido) e `b_ibm` (plano, critérios e análise prontos; **nada enviado à IBM**; o envio é do Luiz, que tem a conta); comandos `python rodar.py 08a ...` e `08b ...`.
+- **Experimentos 7 e 8 concluídos.** O 7 (comparação dos três modelos de leitura, só com dados do experimento 4) tem relatório com conclusão geral inconclusiva. O 8 tem a parte A (simulador, 10 qubits: o modelo por qubit acompanha a matriz completa com erro independente e falha com erro conjunto) e a parte B (IBM, 10 e 20 qubits, 3 sessões nos dias 23, 24 e 25 de novembro, em conta e instância novas): o GHZ melhorou em todos os casos e os erros conjuntos não foram rejeitados; em 10 qubits os critérios foram cumpridos, com a dependência dos vizinhos inconclusiva; em 20 qubits os controles passaram em só 1 de 3 sessões.
+- **Pendências:** revisão final dos relatórios pelo Luiz, a justificativa científica da margem de ±0,02 (experimentos 7 e 8) com os orientadores, e decidir se vale um experimento novo (GHZ conectado em tamanhos maiores, ZNE na IBM, mais medidas de calibração por qubit ou controles de 20 qubits repetidos). Comandos: `python rodar.py 08a ...` e `08b ...`.
 
 Em caso de dúvida sobre escopo, dados ou envio à IBM, **pergunte ao Luiz antes de agir**.

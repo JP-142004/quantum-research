@@ -1,7 +1,8 @@
 """Experimento 8, parte B: GHZ conectado de 10 e de 20 qubits na IBM, calibrado qubit a qubit.
 
-SÓ PLANO: nada foi enviado. Veja o README. Verifique localmente com: python rodar.py 08b --verificar
-O envio (--enviar) pede a confirmação do Luiz e só vale depois de ele conferir o saldo de tempo.
+Executado em 3 sessões (23, 24 e 25 de novembro de 2026). Veja o README. Confira localmente com:
+python rodar.py 08b --verificar. O envio (--enviar) pede a confirmação do Luiz e só vale depois de ele
+conferir o saldo de tempo.
 """
 pergunta = 'Na IBM, em 10 e 20 qubits, a calibração por qubit leva os indicadores do GHZ perto do ideal?'
 execucao = 'ibm'
