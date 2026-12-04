@@ -56,7 +56,6 @@ pip install -r quantum-modeling/requirements.txt        # só na primeira vez
 
 python quantum-modeling/experimentos/01_baixar_dados.py  # precisa de internet e da conta IBM
 python quantum-modeling/experimentos/02_nivel0.py        # roda offline
-python quantum-modeling/experimentos/04_ajuste_nivel1.py # roda online (versão antiga do ajuste)
 
 # Lote novo de circuitos (detalhes em circuitos/README.md)
 python quantum-modeling/experimentos/05_enviar_lote.py --lote lote01            # só mostra e estima
@@ -74,7 +73,6 @@ python quantum-modeling/experimentos/07_analisar_lote.py --lote lote01 --ajuste 
 | `05_enviar_lote.py` | Monta os circuitos de `circuitos/<lote>.json` numa cadeia fixa de qubits, mostra profundidade, nº de CZ e tempo de QPU estimado. Só envia com `--enviar` + confirmação (uma repetição por job, num `Batch`). `--teste-local` simula o hardware com o `FakeKingston`. | `dados/<lote>/envio.json`, `circuitos.qpy` |
 | `06_baixar_saidas_lote.py` | Baixa os jobs que já terminaram e grava só as saídas (contagens por circuito) e a calibração de cada job. Pode rodar várias vezes. | `dados/<lote>/saidas.json` |
 | `07_analisar_lote.py` | Ajusta as 6 variáveis do Nível 1 (erro 1Q, erro 2Q, leitura 1\|0, leitura 0\|1, T1, T2) no circuito de ajuste e aplica a todos os outros circuitos e repetições, comparando com o Nível 0. Mostra também a variação simulação × simulação e hardware × hardware. `--rapido` para teste. `--ajuste ghz_n05,ghz_n15` troca os circuitos de ajuste sem alterar o lote. Não sobrescreve uma receita já feita (use `--refazer`; a antiga é renomeada, não apagada). | `resultados/<lote>/<receita>/` |
-| `04_ajuste_nivel1.py` | Evolução diferencial sobre 5 multiplicadores da calibração (erro 1Q, erro 2Q, leitura, T1, T2). Treino GHZ-5/10/15, validação GHZ-20 a 50. | `resultados/<data>_ajuste_nivel1/` |
 
 Cada pasta de resultados tem:
 - `resultados.json` — contagens reais e simuladas, Hellinger e métricas por job;
@@ -84,6 +82,10 @@ Cada pasta de resultados tem:
 
 A credencial da IBM fica salva fora do repositório (`QiskitRuntimeService.save_account`).
 Nunca coloque token ou CRN em arquivos deste repositório.
+
+O primeiro script de ajuste (`04_ajuste_nivel1.py`) foi para `arquivo-antigo/scripts/`: o `07`
+faz o mesmo com o modelo corrigido. O `arquivo-antigo/README.md` compara a forma antiga e a
+atual de coletar e modelar (material para o relatório).
 
 ## Métodos
 
