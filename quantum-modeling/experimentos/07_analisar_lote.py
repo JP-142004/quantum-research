@@ -53,6 +53,9 @@ def main():
     parser.add_argument("--seed", type=int, default=SEED_PADRAO, help="seed do simulador")
     parser.add_argument("--limite-statevector", type=int, default=None,
                         help="ate quantos qubits usar statevector (padrao 20; acima, MPS)")
+    parser.add_argument("--ajuste", default=None,
+                        help="troca os circuitos de ajuste do lote, ex.: ghz_n05,ghz_n15 "
+                             "(o arquivo do lote nao e alterado; a pasta de resultado ganha o sufixo)")
     args = parser.parse_args()
 
     envio, isas = lotes.carregar_envio(args.lote)
@@ -72,7 +75,14 @@ def main():
         return counts, seg, config
 
     # ------------------------------------------------------------ 1. ajuste
-    ajuste = cfg["circuito_de_ajuste"]
+    ajuste = dict(cfg["circuito_de_ajuste"])
+    sufixo = ""
+    if args.ajuste:
+        ajuste["circuitos"] = [c.strip() for c in args.ajuste.split(",") if c.strip()]
+        faltando = [c for c in ajuste["circuitos"] if c not in indice]
+        if faltando:
+            sys.exit(f"Circuitos inexistentes no lote: {faltando}")
+        sufixo = "_ajuste_" + "+".join(c.replace("ghz_n", "") for c in ajuste["circuitos"])
     job_ajuste = next((j for j in saidas["jobs"] if j["repeticao"] == ajuste["repeticao"]), None)
     if job_ajuste is None:
         sys.exit(f"A repeticao {ajuste['repeticao']} (usada no ajuste) ainda nao foi baixada.")
@@ -106,7 +116,7 @@ def main():
               f"~{n_completo * tempo_ajuste / avaliacoes[0] / 60:.0f} min (+ polimento)")
 
     # ------------------------------------------------------------ 2. validacao
-    pasta = registro.nova_pasta_execucao(f"{args.lote}_analise")
+    pasta = registro.nova_pasta_execucao(f"{args.lote}{sufixo}_analise")
     manifesto = {
         "lote": args.lote, "inicio": datetime.now().astimezone(), "commit_git": registro.commit_git(),
         "versoes": registro.versoes(), "seed_simulador": seed, "modo_ajuste": modo,
