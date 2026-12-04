@@ -1,0 +1,91 @@
+{
+  "lote": "lote_aprendizado_04",
+  "inicio": "2026-12-04T15:25:09.938323+00:00",
+  "commit_git": "c187881-com-alteracoes-locais",
+  "versoes": {
+    "python": "3.13.7",
+    "qiskit": "2.6.0",
+    "qiskit-aer": "0.18.0",
+    "qiskit-ibm-runtime": "0.50.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "seed_simulador": 1234,
+  "modo_ajuste": "completo",
+  "limite_statevector": 10,
+  "config_evolucao_diferencial": {
+    "maxiter": 20,
+    "popsize": 10,
+    "polish": true
+  },
+  "circuito_de_ajuste": {
+    "circuitos": [
+      "ghz_n15"
+    ],
+    "repeticao": 1
+  },
+  "genes": [
+    "erro_1q",
+    "erro_2q",
+    "leitura_1_dado_0",
+    "leitura_0_dado_1",
+    "t1",
+    "t2"
+  ],
+  "limites": [
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.2,
+      3.0
+    ],
+    [
+      0.2,
+      3.0
+    ]
+  ],
+  "escalas_ajustadas": {
+    "erro_1q": 3.960008835848225,
+    "erro_2q": 4.667285735862249,
+    "leitura_1_dado_0": 0.19129223753258895,
+    "leitura_0_dado_1": 0.569413244717778,
+    "t1": 0.80155194808508,
+    "t2": 2.554590519046779
+  },
+  "hellinger_no_ajuste": 0.2731159008071115,
+  "avaliacoes": 1407,
+  "tempo_ajuste_s": 2341.126514000003,
+  "calibracao_media_do_ajuste": {
+    "erro_1q": 0.0004273086442222825,
+    "erro_2q": 0.0037127145025509446,
+    "leitura_1_dado_0": 0.0140869140625,
+    "leitura_0_dado_1": 0.018172200520833334,
+    "t1": 0.0001831945098431741,
+    "t2": 0.00010196091755081524,
+    "duracao_1q": 3.6000000000000005e-08,
+    "duracao_2q": 6.882758620689657e-08
+  },
+  "hellinger_hardware_x_hardware": {
+    "ghz_n05": 0.08316399045714974,
+    "ghz_n10": 0.1975435082108851,
+    "ghz_n15": 0.28823630122080307,
+    "ghz_n20": 0.36070273716764595,
+    "ghz_n25": 0.45008718116928365,
+    "ghz_n30": 0.5455327603086807
+  },
+  "fim": "2026-12-04T15:32:22.170421+00:00"
+}

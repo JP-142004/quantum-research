@@ -1,0 +1,92 @@
+{
+  "lote": "lote_aprendizado_05",
+  "inicio": "2026-12-04T15:31:45.525105+00:00",
+  "commit_git": "c187881-com-alteracoes-locais",
+  "versoes": {
+    "python": "3.13.7",
+    "qiskit": "2.6.0",
+    "qiskit-aer": "0.18.0",
+    "qiskit-ibm-runtime": "0.50.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "seed_simulador": 1234,
+  "modo_ajuste": "completo",
+  "limite_statevector": 10,
+  "config_evolucao_diferencial": {
+    "maxiter": 20,
+    "popsize": 10,
+    "polish": true
+  },
+  "circuito_de_ajuste": {
+    "circuitos": [
+      "ghz_n05",
+      "ghz_n15"
+    ],
+    "repeticao": 1
+  },
+  "genes": [
+    "erro_1q",
+    "erro_2q",
+    "leitura_1_dado_0",
+    "leitura_0_dado_1",
+    "t1",
+    "t2"
+  ],
+  "limites": [
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.1,
+      5.0
+    ],
+    [
+      0.2,
+      3.0
+    ],
+    [
+      0.2,
+      3.0
+    ]
+  ],
+  "escalas_ajustadas": {
+    "erro_1q": 3.7221180176228037,
+    "erro_2q": 4.938826783511191,
+    "leitura_1_dado_0": 0.1613225586380289,
+    "leitura_0_dado_1": 0.7967323418966927,
+    "t1": 1.4633291167459648,
+    "t2": 0.27061832549390163
+  },
+  "hellinger_no_ajuste": 0.23366956678095896,
+  "avaliacoes": 1027,
+  "tempo_ajuste_s": 1021.2567322000396,
+  "calibracao_media_do_ajuste": {
+    "erro_1q": 0.00036292818089419333,
+    "erro_2q": 0.002307317942864081,
+    "leitura_1_dado_0": 0.016316731770833332,
+    "leitura_0_dado_1": 0.022517903645833334,
+    "t1": 0.00018794961539420445,
+    "t2": 0.000145314702015946,
+    "duracao_1q": 3.6000000000000005e-08,
+    "duracao_2q": 7.048275862068966e-08
+  },
+  "hellinger_hardware_x_hardware": {
+    "ghz_n05": 0.10413480018142555,
+    "ghz_n10": 0.19942393891567892,
+    "ghz_n15": 0.27252775250332095,
+    "ghz_n20": 0.34690654333388005,
+    "ghz_n25": 0.41295623515705343,
+    "ghz_n30": 0.4939505643435913
+  },
+  "fim": "2026-12-04T15:36:46.799955+00:00"
+}
