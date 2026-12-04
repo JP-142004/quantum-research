@@ -31,6 +31,20 @@ def commit_git():
         return None
 
 
+def pasta_analise(lote, receita, refazer=False):
+    """Pasta resultados/<lote>/<receita>/ (ex.: lote_aprendizado_03/de_ghz15).
+    Nao sobrescreve: se ja existir, para com aviso. Com refazer=True, a pasta
+    antiga e renomeada para <receita>_substituida_<data> (nada e apagado)."""
+    pasta = os.path.join(caminhos.RESULTADOS, lote, receita)
+    if os.path.exists(pasta):
+        if not refazer:
+            raise FileExistsError(
+                f"Ja existe {pasta}. Para rodar de novo e guardar a antiga com outro nome, use --refazer.")
+        carimbo = datetime.now().strftime("%Y-%m-%d_%H%M")
+        os.rename(pasta, f"{pasta}_substituida_{carimbo}")
+    return pasta
+
+
 def nova_pasta_execucao(nome):
     carimbo = datetime.now().strftime("%Y-%m-%d_%H%M")
     pasta = os.path.join(caminhos.RESULTADOS, f"{carimbo}_{nome}")

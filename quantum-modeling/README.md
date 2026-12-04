@@ -10,12 +10,9 @@ depois de ajustado (algoritmo evolutivo), quanto ele melhora em circuitos que fi
 
 ```
 quantum-modeling/
-├── circuitos/        O QUE ENVIAR à IBM: README dos circuitos + arquivo de cada lote (lote01.json)
+├── circuitos/        O QUE ENVIAR à IBM: README dos circuitos + arquivo de cada lote (lote_aprendizado_03.json)
 ├── dados/            O QUE VOLTOU da IBM — baixado uma vez, nunca sobrescrito
-│   ├── jobs_ghz.json     lista única dos jobs usados
-│   ├── hardware/         por job: circuito ISA (.qpy), contagens reais e info.json (procedência)
-│   ├── calibracao/       snapshot de calibração de cada job + configuração do backend
-│   └── lote01/           envio.json (job_ids), circuitos.qpy, saidas.json (só as contagens) e calibracao/
+│   └── <lote>/           envio.json (job_ids), circuitos.qpy, saidas.json (só as contagens) e calibracao/
 ├── nucleo/           código reaproveitado (só funções; nada aqui roda sozinho)
 │   ├── dados_jobs.py     baixa da IBM e lê do disco
 │   ├── circuitos.py      leitura, GHZ e paridade usados nos lotes
@@ -23,11 +20,32 @@ quantum-modeling/
 │   ├── modelos_ruido.py  Nível 0 (padrão IBM) e Nível 1 (6 variáveis ajustáveis)
 │   ├── simulacao.py      escolha do método e simulação com seed
 │   ├── metricas.py       Hellinger, massa GHZ, P(0…0), P(1…1), peso de Hamming
-│   └── registro.py       pasta por execução, versões, commit
+│   └── registro.py       pastas de resultado, versões, commit
 ├── experimentos/     scripts que você RODA, na ordem do número
-├── resultados/       uma pasta por execução (AAAA-MM-DD_HHMM_nome/), nada é sobrescrito
-└── notebooks/        análises e gráficos
+├── resultados/       O QUE FIZEMOS com os dados: uma pasta por lote, uma subpasta por receita de ajuste
+│   ├── <lote>/
+│   │   ├── de_ghz05/       ajuste por evolução diferencial (de) no GHZ-5
+│   │   ├── de_ghz15/       ... no GHZ-15
+│   │   └── de_ghz05+15/    ... no GHZ-5 e GHZ-15 juntos
+│   └── figuras/          gráficos gerados pelos notebooks
+└── notebooks/        comparações e gráficos
+    ├── comparacao.ipynb          a semana 24–28/11 com ajuste no GHZ-5 (lotes 03 a 07)
+    └── comparacao_ajustes.ipynb  qual circuito usar no ajuste: GHZ-5 × GHZ-15 × GHZ-5+15
 ```
+
+`dados/<lote>` e `resultados/<lote>` têm o mesmo nome: o primeiro é o que veio da IBM, o
+segundo é o que fizemos com aquilo.
+
+### Simulação × ajuste
+
+- **Simulação**: rodar um circuito no computador com um modelo de ruído e obter contagens.
+  É uma ferramenta, usada o tempo todo.
+- **Ajuste**: o algoritmo (hoje a evolução diferencial) que roda muitas simulações girando os 6
+  multiplicadores até a simulação ficar parecida com o hardware nos circuitos de ajuste.
+- Cada execução do `07_analisar_lote.py` faz as duas coisas: **ajusta** e depois **simula** todos
+  os circuitos do lote com os multiplicadores encontrados, para comparar com o hardware.
+  O que muda entre execuções é a **receita** do ajuste, que dá o nome da subpasta:
+  `<algoritmo>_<circuitos de ajuste>` (ex.: `de_ghz15`; `_rapido` no fim quando roda com `--rapido`).
 
 ## Como rodar
 
@@ -45,6 +63,7 @@ python quantum-modeling/experimentos/05_enviar_lote.py --lote lote01            
 python quantum-modeling/experimentos/05_enviar_lote.py --lote lote01 --enviar   # envia (gasta cota)
 python quantum-modeling/experimentos/06_baixar_saidas_lote.py --lote lote01
 python quantum-modeling/experimentos/07_analisar_lote.py --lote lote01
+python quantum-modeling/experimentos/07_analisar_lote.py --lote lote01 --ajuste ghz_n05,ghz_n15
 ```
 
 | Passo | O que faz | Saída |
@@ -54,7 +73,7 @@ python quantum-modeling/experimentos/07_analisar_lote.py --lote lote01
 | `03_...` | *(próximo PR)* Variabilidade: simulação × simulação com várias seeds; statevector × MPS em GHZ-15 e 20. | |
 | `05_enviar_lote.py` | Monta os circuitos de `circuitos/<lote>.json` numa cadeia fixa de qubits, mostra profundidade, nº de CZ e tempo de QPU estimado. Só envia com `--enviar` + confirmação (uma repetição por job, num `Batch`). `--teste-local` simula o hardware com o `FakeKingston`. | `dados/<lote>/envio.json`, `circuitos.qpy` |
 | `06_baixar_saidas_lote.py` | Baixa os jobs que já terminaram e grava só as saídas (contagens por circuito) e a calibração de cada job. Pode rodar várias vezes. | `dados/<lote>/saidas.json` |
-| `07_analisar_lote.py` | Ajusta as 6 variáveis do Nível 1 (erro 1Q, erro 2Q, leitura 1\|0, leitura 0\|1, T1, T2) no circuito de ajuste e aplica a todos os outros circuitos e repetições, comparando com o Nível 0. Mostra também a variação simulação × simulação e hardware × hardware. `--rapido` para teste. | `resultados/<data>_<lote>_analise/` |
+| `07_analisar_lote.py` | Ajusta as 6 variáveis do Nível 1 (erro 1Q, erro 2Q, leitura 1\|0, leitura 0\|1, T1, T2) no circuito de ajuste e aplica a todos os outros circuitos e repetições, comparando com o Nível 0. Mostra também a variação simulação × simulação e hardware × hardware. `--rapido` para teste. `--ajuste ghz_n05,ghz_n15` troca os circuitos de ajuste sem alterar o lote. Não sobrescreve uma receita já feita (use `--refazer`; a antiga é renomeada, não apagada). | `resultados/<lote>/<receita>/` |
 | `04_ajuste_nivel1.py` | Evolução diferencial sobre 5 multiplicadores da calibração (erro 1Q, erro 2Q, leitura, T1, T2). Treino GHZ-5/10/15, validação GHZ-20 a 50. | `resultados/<data>_ajuste_nivel1/` |
 
 Cada pasta de resultados tem:

@@ -10,9 +10,15 @@ Passo 07: ajusta o modelo em UM circuito do lote e aplica aos demais (offline).
    - simulacao x simulacao: o mesmo modelo com outra seed (efeito so dos shots);
    - hardware x hardware: a mesma saida entre repeticoes (variacao do hardware).
 
+Resultado em resultados/<lote>/<receita>/, onde a receita diz como foi o ajuste:
+<algoritmo>_ghz<circuitos de ajuste>, ex.: de_ghz05, de_ghz15, de_ghz05+15
+(de = evolucao diferencial; _rapido no fim quando roda com --rapido).
+Se a pasta ja existir, o script para antes de comecar (use --refazer para rodar de novo).
+
 Uso:
   python experimentos/07_analisar_lote.py --lote lote01 --rapido   # teste: poucas geracoes
   python experimentos/07_analisar_lote.py --lote lote01
+  python experimentos/07_analisar_lote.py --lote lote01 --ajuste ghz_n05,ghz_n15
 """
 
 import os
@@ -55,7 +61,9 @@ def main():
                         help="ate quantos qubits usar statevector (padrao 20; acima, MPS)")
     parser.add_argument("--ajuste", default=None,
                         help="troca os circuitos de ajuste do lote, ex.: ghz_n05,ghz_n15 "
-                             "(o arquivo do lote nao e alterado; a pasta de resultado ganha o sufixo)")
+                             "(o arquivo do lote nao e alterado)")
+    parser.add_argument("--refazer", action="store_true",
+                        help="roda de novo mesmo se a pasta ja existir (a antiga e renomeada, nao apagada)")
     args = parser.parse_args()
 
     envio, isas = lotes.carregar_envio(args.lote)
@@ -76,13 +84,21 @@ def main():
 
     # ------------------------------------------------------------ 1. ajuste
     ajuste = dict(cfg["circuito_de_ajuste"])
-    sufixo = ""
     if args.ajuste:
         ajuste["circuitos"] = [c.strip() for c in args.ajuste.split(",") if c.strip()]
         faltando = [c for c in ajuste["circuitos"] if c not in indice]
         if faltando:
             sys.exit(f"Circuitos inexistentes no lote: {faltando}")
-        sufixo = "_ajuste_" + "+".join(c.replace("ghz_n", "") for c in ajuste["circuitos"])
+    if all(c.startswith("ghz_n") for c in ajuste["circuitos"]):
+        receita = "de_ghz" + "+".join(c.replace("ghz_n", "") for c in ajuste["circuitos"])
+    else:
+        receita = "de_" + "+".join(ajuste["circuitos"])
+    receita += "_rapido" if args.rapido else ""
+    try:
+        pasta = registro.pasta_analise(args.lote, receita, args.refazer)
+    except FileExistsError as e:
+        sys.exit(str(e))
+    print(f"Receita do ajuste: {receita} -> {pasta}")
     job_ajuste = next((j for j in saidas["jobs"] if j["repeticao"] == ajuste["repeticao"]), None)
     if job_ajuste is None:
         sys.exit(f"A repeticao {ajuste['repeticao']} (usada no ajuste) ainda nao foi baixada.")
@@ -116,9 +132,9 @@ def main():
               f"~{n_completo * tempo_ajuste / avaliacoes[0] / 60:.0f} min (+ polimento)")
 
     # ------------------------------------------------------------ 2. validacao
-    pasta = registro.nova_pasta_execucao(f"{args.lote}{sufixo}_analise")
+    os.makedirs(pasta)
     manifesto = {
-        "lote": args.lote, "inicio": datetime.now().astimezone(), "commit_git": registro.commit_git(),
+        "lote": args.lote, "receita": receita, "inicio": datetime.now().astimezone(), "commit_git": registro.commit_git(),
         "versoes": registro.versoes(), "seed_simulador": seed, "modo_ajuste": modo,
         "limite_statevector": args.limite_statevector or simulacao.LIMITE_STATEVECTOR,
         "config_evolucao_diferencial": CONFIG_DE[modo], "circuito_de_ajuste": ajuste,
