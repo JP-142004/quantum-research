@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 
 from mitigacao import circuitos, indicadores, registro
-from mitigacao.tecnicas import leitura, zne
+from mitigacao.analise_derivados import contrastes, resumo, zne_grupos  # noqa: F401  (resumo é reexportado)
+from mitigacao.tecnicas import leitura
 
 REPETICOES = 5000
 LIMITE_DENSO = 8  # até este n a distribuição inteira (2**n valores) cabe em um array
@@ -36,14 +37,6 @@ def vetor(contagens_item, n, shots):
     return v / shots
 
 
-def resumo(valor, replicas=None):
-    r = dict(valor=float(valor))
-    if replicas is not None:
-        r['ep'] = float(np.std(replicas, ddof=1))
-        r['ic95'] = [float(x) for x in np.quantile(replicas, [0.025, 0.975])]
-    return r
-
-
 def e_calibracao(item):
     return (item['circuito'] == 'simples' and item['rotulo'] is None and item['base'] == 'Z'
             and item['n'] > 1 and set(item['variante']) <= set('01'))
@@ -60,7 +53,7 @@ def _bruto(it, contagens_item, shots):
                 ajustado=None, ganho=None, menor_quasi=None, referencia=None)
 
 
-def _ajustar(medidos, cal, contagens, shots, repeticoes, semente, itens):
+def _ajustar_n(medidos, cal, contagens, shots, repeticoes, semente, itens):
     """Calibração de leitura e bootstrap para os circuitos com o mesmo n da calibração."""
     n, qubits = cal[0]['item']['n'], cal[0]['item']['qubits']
     if len(cal) != 2 ** n or n > LIMITE_DENSO:
@@ -88,48 +81,18 @@ def _ajustar(medidos, cal, contagens, shots, repeticoes, semente, itens):
                 condicionamento=float(np.linalg.cond(a)), pesos=w)
 
 
-def _contrastes(itens, ajuste):
-    """Conectado menos original, no mesmo n, base e fator."""
-    grupos = {}
-    for nome, d in itens.items():
-        grupos.setdefault((d['n'], d['base'], d['fator'], d['rotulo']), {})[d['variante']] = nome
-    saida = []
-    ordem = lambda kv: (kv[0][0], kv[0][1] != 'Z', kv[0][2], str(kv[0][3]))  # noqa: E731  (PZ antes de CX)
-    for (n, base, fator, rotulo), por in sorted(grupos.items(), key=ordem):
-        if not {'original', 'conectado'} <= set(por):
-            continue
-        o, c = itens[por['original']], itens[por['conectado']]
-        linha = dict(n=n, base=base, fator=fator, indicador=c['indicador'], ajustado=None,
-                     bruto=dict(valor=c['bruto']['valor'] - o['bruto']['valor'],
-                                ep=indicadores.erro_padrao_diferenca(o['bruto']['ep'], c['bruto']['ep'])))
-        if ajuste and por['original'] in ajuste['nomes'] and por['conectado'] in ajuste['nomes']:
-            io, ic = ajuste['nomes'].index(por['original']), ajuste['nomes'].index(por['conectado'])
-            linha['ajustado'] = resumo(ajuste['ajustado'][ic] - ajuste['ajustado'][io],
-                                       ajuste['replicas'][:, ic] - ajuste['replicas'][:, io])
-        saida.append(linha)
-    return saida
-
-
-def _zne(itens, ajuste):
-    """Extrapola a zero os valores ajustados nos fatores de ruído 1, 3 e 5."""
-    grupos = {}
-    for nome, d in itens.items():
-        if d['rotulo'] is None and nome in ajuste['nomes']:
-            grupos.setdefault((d['variante'], d['base'], d['n']), {})[d['fator']] = nome
-    saida = []
-    for (variante, base, n), por in sorted(grupos.items()):
-        if not set(zne.FATORES) <= set(por):
-            continue
-        idx = [ajuste['nomes'].index(por[f]) for f in zne.FATORES]
-        valor = zne.extrapolar(ajuste['ajustado'][idx])
-        replicas = zne.extrapolar(ajuste['replicas'][:, idx])
-        saida.append(dict(variante=variante, base=base, n=n, indicador=itens[por[1]]['indicador'],
-                          nomes=[por[f] for f in zne.FATORES],
-                          ajustado_por_fator=[float(v) for v in ajuste['ajustado'][idx]],
-                          zne=resumo(valor, replicas),
-                          zne_menos_fator1=resumo(valor - ajuste['ajustado'][idx[0]],
-                                                  replicas - ajuste['replicas'][:, idx[0]])))
-    return saida
+def _ajustar(medidos, cal, contagens, shots, repeticoes, semente, itens):
+    """Uma calibração por tamanho: ajusta os circuitos de cada n com a sua própria matriz e junta os resultados."""
+    por_n = {}
+    for i in cal:
+        por_n.setdefault(i['item']['n'], []).append(i)
+    partes = [_ajustar_n(medidos, c, contagens, shots, repeticoes, semente, itens) for _, c in sorted(por_n.items())]
+    if len(partes) == 1:
+        return partes[0]
+    return dict(nomes=sum((p['nomes'] for p in partes), []), ajustado=np.concatenate([p['ajustado'] for p in partes]),
+                replicas=np.hstack([p['replicas'] for p in partes]), pesos=None,
+                condicionamento=max(p['condicionamento'] for p in partes),
+                condicionamento_por_n={n: p['condicionamento'] for n, p in zip(sorted(por_n), partes)})
 
 
 def analisar(pasta, tecnicas=(), repeticoes=REPETICOES, semente=2026):
@@ -146,7 +109,9 @@ def analisar(pasta, tecnicas=(), repeticoes=REPETICOES, semente=2026):
     saida = dict(sessao=Path(pasta).name, experimento=ficha['experimento'], computador=ficha['computador'],
                  tipo=ficha['tipo'], data=ficha['data'], shots=shots, repeticoes_bootstrap=repeticoes,
                  condicionamento=ajuste['condicionamento'] if ajuste else None, itens=itens,
-                 contrastes=_contrastes(itens, ajuste), zne=_zne(itens, ajuste) if ajuste and 'zne' in tecnicas else [])
+                 contrastes=contrastes(itens, ajuste), zne=zne_grupos(itens, ajuste) if ajuste and 'zne' in tecnicas else [])
+    if ajuste and 'condicionamento_por_n' in ajuste:
+        saida['condicionamento_por_n'] = ajuste['condicionamento_por_n']
     if ficha['tipo'] == 'simulador':
         from mitigacao import validacao
         saida['validacao'] = validacao.conferir(pasta, ficha, medidos, saida)

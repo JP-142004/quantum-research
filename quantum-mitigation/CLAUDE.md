@@ -29,7 +29,7 @@ Cada coisa nova entra em um lugar só: um circuito é `mitigacao/circuitos/<nome
 
 - **Nunca envie jobs sem o Luiz aprovar aquele envio específico.** Antes de cada um, mostre circuitos, número de medidas e computador, e peça que ele confira o saldo de tempo do plano dele. O número de medidas não é o tempo de uso da IBM.
 - Os programas de envio têm três modos (`--verificar`, `--enviar`, `--coletar`). Nada é enviado sem `--enviar`, e uma sessão já registrada não é reenviada.
-- Opções fixas em todo envio: desacoplamento dinâmico desligado, twirling desligado, `init_qubits` ligado, compilação nível 1, semente 42 e 1.000 shots.
+- Opções fixas em todo envio: desacoplamento dinâmico desligado, twirling desligado, `init_qubits` ligado, compilação nível 1, semente 42 e 1.000 shots (**exceção:** o experimento 9 usa 2.000, por decisão do Luiz, para o critério do ganho ter poder; veja o README dele).
 - Consultar jobs já feitos para recuperar resultados é permitido quando o Luiz pedir.
 
 ## Dados: não alterar
@@ -65,6 +65,7 @@ Um circuito novo precisa declarar `EXEMPLOS` (lista de `(n, variante)`) no módu
 - A análise (`rodar.py NN --analisar`, módulos `analise`, `validacao`, `tabelas`, `graficos`, `graficos_ibm`, `resultados`) foi validada contra a referência exata do simulador e depois usada nos dados reais da IBM.
 - Cada sessão fica registrada com job, hora, qubits e opções na `ficha.json`. O compilador gerou os mesmos circuitos nas 3 sessões dos experimentos 1, 3 e 4.
 - **Experimentos 7 e 8 concluídos.** O 7 (comparação dos três modelos de leitura, só com dados do experimento 4) tem relatório com conclusão geral inconclusiva. O 8 tem a parte A (simulador, 10 qubits: o modelo por qubit acompanha a matriz completa com erro independente e falha com erro conjunto) e a parte B (IBM, 10 e 20 qubits, 3 sessões nos dias 23, 24 e 25 de novembro, em conta e instância novas): o GHZ melhorou em todos os casos e os erros conjuntos não foram rejeitados; em 10 qubits os critérios foram cumpridos, com a dependência dos vizinhos inconclusiva; em 20 qubits os controles passaram em só 1 de 3 sessões.
+- **Experimento 9 (ZNE na IBM) planejado em 6 de dezembro de 2026:** receita (`experimentos/09_zne_ibm/experimento.py`: GHZ conectado de 5 qubits e sonda de 3, fatores 1, 3 e 5, calibração completa, 60 circuitos, 2.000 shots), critérios e análise prontos e testados; **nada foi enviado à IBM**. Cada sessão precisa da aprovação do Luiz, e antes de enviar o ensaio `--verificar --online` precisa mostrar exatamente 2, 6, 10 e 4, 12, 20 portas de 2 qubits.
 - **Pendências:** revisão final dos relatórios pelo Luiz, a justificativa científica da margem de ±0,02 (experimentos 7 e 8) com os orientadores, e decidir se vale um experimento novo (GHZ conectado em tamanhos maiores, ZNE na IBM, mais medidas de calibração por qubit ou controles de 20 qubits repetidos). Comandos: `python rodar.py 08a ...` e `08b ...`.
 
 Em caso de dúvida sobre escopo, dados ou envio à IBM, **pergunte ao Luiz antes de agir**.

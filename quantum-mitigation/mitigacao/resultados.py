@@ -2,7 +2,7 @@
 dos marcadores do README. Tudo vem dos dados das sessões e pode ser refeito."""
 import json
 
-from mitigacao import analise, graficos, registro, tabelas
+from mitigacao import analise, graficos, registro, tabelas, zne_ibm
 
 
 def gerar(pasta_exp, tecnicas=(), repeticoes=analise.REPETICOES):
@@ -13,6 +13,8 @@ def gerar(pasta_exp, tecnicas=(), repeticoes=analise.REPETICOES):
     for s in sessoes:
         print(f'Analisando {s.name}...', flush=True)
         res[s.name] = analise.analisar(s, tecnicas, repeticoes=repeticoes)
+        if res[s.name]['zne'] and res[s.name]['tipo'] == 'ibm':   # sensibilidade: leitura por qubit (valor pontual)
+            res[s.name]['zne_por_qubit'] = zne_ibm.zne_pontual(s, res[s.name]['zne'])
     saida = pasta_exp / 'resultados'
     saida.mkdir(exist_ok=True)
     (saida / 'resultados.json').write_text(json.dumps(res, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -48,7 +50,10 @@ def _figuras(res, saida):
 def _figuras_ibm(res, saida):
     """Uma figura por experimento da IBM, escolhida pelo conteúdo: circuitos simples (2), GHZ com
     calibração (4), original e conectado (3) ou só original (1). Cada sessão aparece separada."""
-    from mitigacao import graficos_ibm
+    from mitigacao import graficos_ibm, zne_ibm_saida
+    if any(r['zne'] for r in res.values()):
+        zne_ibm_saida.figura(res, saida / 'zne_ibm.png')
+        return ['zne_ibm.png']
     itens = [d for d in next(iter(res.values()))['itens'].values()]
     if all(d['circuito'] == 'simples' for d in itens):
         f, nome = graficos_ibm.controles, 'controles.png'

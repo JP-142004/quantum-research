@@ -114,7 +114,10 @@ def gerar(res):
             t['contrastes' + sufixo] = t_contrastes(sub, cenario)
     if any(d['rotulo'] == 'controle' for d in primeira['itens'].values()):
         t['controles'] = t_controles(res)
-    if primeira['tipo'] == 'ibm':
+    if primeira['tipo'] == 'ibm' and any(r['zne'] for r in res.values()):
+        from mitigacao import zne_ibm_saida   # a tabela de controles dele (dois tamanhos) substitui a genérica
+        t.update(zne_ibm_saida.tabelas_zne(res))
+    elif primeira['tipo'] == 'ibm':
         if primeira['contrastes']:
             t['portas'] = t_portas(res)
         if any(d['ganho'] and d['circuito'] == 'ghz' for d in primeira['itens'].values()):
