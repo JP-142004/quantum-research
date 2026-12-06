@@ -113,6 +113,11 @@ class AnaliseComDoisTamanhosTest(unittest.TestCase):
         res = copy.deepcopy(self.res)
         for nome, r in res.items():
             r['tipo'] = 'ibm'
+            r.pop('validacao', None)            # dados reais da IBM não têm a referência exata do simulador
+            for d in r['itens'].values():
+                d.pop('referencia', None)
+            for g in r['zne']:
+                g.pop('referencia', None)
             r['zne_por_qubit'] = zne_ibm.zne_pontual(Path(FalsaAnalise.tmp.name) / 'experimentos' / '99_teste' / 'dados' / nome,
                                                      r['zne'])
         t = tabelas.gerar(res)

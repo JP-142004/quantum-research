@@ -126,7 +126,7 @@ def gerar(res):
         t['validacao'] = sim.t_validacao(res)
         if primeira['contrastes']:
             t['cenarios'] = sim.t_cenarios(res)
-    if any(r['zne'] for r in res.values()):
+    if primeira['tipo'] == 'simulador' and any(r['zne'] for r in res.values()):   # usam a referência exata do simulador
         t['zne_exato'], t['zne_blocos'] = sim.t_zne_exato(res), sim.t_zne_blocos(res)
     return t
 

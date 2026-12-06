@@ -1,8 +1,8 @@
 # Experimento 9 · A extrapolação a ruído zero funciona na IBM, com poucas portas?
 
-**Estado em 6 de dezembro de 2026:** planejado. Pergunta, desenho e critérios foram escritos **antes de qualquer dado**, e **nada foi enviado à IBM**. A Resposta curta, o Resultado e a Conclusão só serão escritos depois das 3 sessões.
+**Estado em 6 de dezembro de 2026:** sessão 1 de 3 executada e coletada. Pergunta, desenho e critérios foram escritos **antes de qualquer dado** (commit `67e31b3`). A Resposta curta e a Conclusão só serão escritas depois das 3 sessões.
 
-**Onde e quando (previsto):** IBM, `ibm_fez`, na conta e instância novas (as mesmas do [experimento 8](../08_leitura_escala/README.md), parte B); 3 sessões em 3 dias diferentes; **2.000 shots por circuito** (o dobro dos outros experimentos, pelo motivo da seção *Poder do critério*).
+**Onde e quando:** IBM, `ibm_fez`, na conta e instância novas (as mesmas do [experimento 8](../08_leitura_escala/README.md), parte B); 3 sessões em 3 dias diferentes (a primeira em 6 de dezembro de 2026); **2.000 shots por circuito** (o dobro dos outros experimentos, pelo motivo da seção *Poder do critério*).
 
 ## Resposta curta
 
@@ -52,33 +52,73 @@ O poder do simulador vale para o modelo de ruído dele, que é sintético. Ele m
 
 ## Resultado
 
-*Ainda não há sessões da IBM. As tabelas abaixo são geradas por `python rodar.py 09 --analisar` quando houver dados, e ficam vazias até lá.*
+*Resultados parciais: **1 de 3 sessões** (2026-12-06, job `dcad8qg6hquc73a7b210`). Sem interpretação até as 3 sessões, como combinado. As tabelas são geradas por `python rodar.py 09 --analisar`, e a coluna "Resultado" da última tabela só vale com as 3 sessões.*
 
 **ZNE em cada sessão** (ajustado pela leitura em cada fator, e o valor extrapolado):
 
 <!-- TABELA:zne -->
+| Sessão | n | Indicador | Portas de 2 qubits (fatores 1 / 3 / 5) | Ajustado, fator 1 | Ajustado, fator 3 | Ajustado, fator 5 | Após ZNE |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 2026-12-06_ibm_fez | 5 | PZ | 4 / 12 / 20 | 0,9558 ± 0,0108 | 0,9147 ± 0,0114 | 0,8643 ± 0,0120 | 0,9802 ± 0,0130 |
+| 2026-12-06_ibm_fez | 5 | CX | 4 / 12 / 20 | 1,0036 ± 0,0184 | 0,7223 ± 0,0239 | 0,3621 ± 0,0278 | 1,1771 ± 0,0243 |
+| 2026-12-06_ibm_fez | 3 | PZ | 2 / 6 / 10 | 0,9921 ± 0,0064 | 0,9412 ± 0,0080 | 0,8945 ± 0,0088 | 1,0158 ± 0,0079 |
+| 2026-12-06_ibm_fez | 3 | CX | 2 / 6 / 10 | 0,9699 ± 0,0125 | 0,8031 ± 0,0174 | 0,5705 ± 0,0214 | 1,0807 ± 0,0171 |
 <!-- /TABELA:zne -->
 
-A figura `resultados/zne_ibm.png` (ajustado nos fatores 1, 3 e 5 e a ZNE no fator 0, por sessão, com um erro padrão; o ideal é a linha tracejada em 1) é gerada pelo mesmo comando e entra aqui depois dos dados.
+![Ajustado nos fatores 1, 3 e 5 e a ZNE no fator 0, por sessão](resultados/zne_ibm.png)
+
+*Cada ponto é um indicador em uma sessão, com um erro padrão. Círculos azuis: ajustado pela leitura nos fatores 1, 3 e 5. Losangos laranja: o valor extrapolado ao fator 0. Linha tracejada: o ideal, 1.*
 
 **Ganho da ZNE** (por sessão, e a média das sessões):
 
 <!-- TABELA:ganho -->
+| Sessão | n | Indicador | Ganho com módulo [IC 95%] | Erro padrão: ZNE / fator 1 | Curva regular |
+| --- | ---: | --- | ---: | ---: | --- |
+| 2026-12-06_ibm_fez | 5 | PZ | 0,024 [0,012; 0,035] | 1,20 | sim |
+| **média das sessões** | 5 | PZ | **0,024 [0,013; 0,036]** |  |  |
+| 2026-12-06_ibm_fez | 5 | CX | -0,174 [-0,199; -0,099] | 1,32 | sim |
+| **média das sessões** | 5 | CX | **-0,174 [-0,222; -0,125]** |  |  |
+| 2026-12-06_ibm_fez | 3 | PZ | -0,008 [-0,028; 0,017] | 1,24 | sim |
+| **média das sessões** | 3 | PZ | **-0,008 [-0,032; 0,016]** |  |  |
+| 2026-12-06_ibm_fez | 3 | CX | -0,051 [-0,106; 0,004] | 1,37 | sim |
+| **média das sessões** | 3 | CX | **-0,051 [-0,105; 0,004]** |  |  |
 <!-- /TABELA:ganho -->
 
 **Controles independentes:**
 
 <!-- TABELA:controles -->
+| Sessão | n | Controle | Observado | Ajustado | (ajustado − 1) / erro padrão |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 2026-12-06_ibm_fez | 5 | `00000` em Z | 0,9315 ± 0,0056 | 0,9938 ± 0,0086 | -0,7 |
+| 2026-12-06_ibm_fez | 5 | `11111` em Z | 0,8420 ± 0,0082 | 1,0104 ± 0,0140 | 0,7 |
+| 2026-12-06_ibm_fez | 5 | `+++++` em X | 0,9330 ± 0,0056 | 0,9956 ± 0,0084 | -0,5 |
+| 2026-12-06_ibm_fez | 5 | `++++-` em X | 0,9250 ± 0,0059 | 1,0073 ± 0,0096 | 0,8 |
+| 2026-12-06_ibm_fez | 3 | `000` em Z | 0,9620 ± 0,0043 | 1,0000 ± 0,0065 | -0,0 |
+| 2026-12-06_ibm_fez | 3 | `111` em Z | 0,9415 ± 0,0052 | 0,9975 ± 0,0079 | -0,3 |
+| 2026-12-06_ibm_fez | 3 | `+++` em X | 0,9625 ± 0,0042 | 1,0006 ± 0,0064 | 0,1 |
+| 2026-12-06_ibm_fez | 3 | `++-` em X | 0,9510 ± 0,0048 | 1,0064 ± 0,0075 | 0,9 |
 <!-- /TABELA:controles -->
 
 **Sensibilidade, fora do critério:**
 
 <!-- TABELA:sensibilidade -->
+| Sessão | n | Indicador | ZNE, reta com 3 pontos | ZNE, reta com 2 pontos (1 e 3) | ZNE com leitura por qubit (valor pontual) |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 2026-12-06_ibm_fez | 5 | PZ | 0,9802 ± 0,0130 | 0,9764 ± 0,0158 | 0,9768 |
+| 2026-12-06_ibm_fez | 5 | CX | 1,1771 ± 0,0243 | 1,1442 ± 0,0298 | 1,1740 |
+| 2026-12-06_ibm_fez | 3 | PZ | 1,0158 ± 0,0079 | 1,0176 ± 0,0095 | 1,0146 |
+| 2026-12-06_ibm_fez | 3 | CX | 1,0807 ± 0,0171 | 1,0533 ± 0,0200 | 1,0824 |
 <!-- /TABELA:sensibilidade -->
 
 **Critérios, por sessão (na ordem das sessões):**
 
 <!-- TABELA:criterios -->
+| n | Indicador | Ganho positivo em cada sessão | Ganho médio [IC 95%] | Curva regular | Controles a 2 erros padrão | Resultado |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 (foco) | PZ | sim | 0,024 [0,013; 0,036] | sim | sim (só 1 de 3 sessões) | ajudou (só 1 de 3 sessões) |
+| 5 (foco) | CX | não | -0,174 [-0,222; -0,125] | sim | sim (só 1 de 3 sessões) | piorou (só 1 de 3 sessões) |
+| 3 (sonda) | PZ | não | -0,008 [-0,032; 0,016] | sim | sim (só 1 de 3 sessões) | inconclusivo (só 1 de 3 sessões) |
+| 3 (sonda) | CX | não | -0,051 [-0,105; 0,004] | sim | sim (só 1 de 3 sessões) | inconclusivo (só 1 de 3 sessões) |
 <!-- /TABELA:criterios -->
 
 ## Conclusão e Próximo passo
@@ -99,8 +139,8 @@ A figura `resultados/zne_ibm.png` (ajustado nos fatores 1, 3 e 5 e a ZNE no fato
 | --- | --- |
 | `experimento.py` | A receita: circuitos, fatores, calibrações, controles, computador e número de sessões. |
 | `poder.py` | Simula o critério no simulador (poder e falsos positivos). Gera `resultados/poder.md`. |
-| `dados/AAAA-MM-DD_ibm_fez/` | Uma pasta por sessão: ficha (job, hora, qubits, opções, versões), circuitos e contagens. **Não se edita.** *(ainda não existem)* |
-| `resultados/` | `poder.md` já existe; as tabelas e a figura das sessões da IBM são geradas por `python rodar.py 09 --analisar`. |
+| `dados/AAAA-MM-DD_ibm_fez/` | Uma pasta por sessão: ficha (job, hora, qubits, opções, versões), circuitos e contagens. **Não se edita.** |
+| `resultados/` | `poder.md`, e o que `python rodar.py 09 --analisar` gera: `resultados.json`, `tabelas.md` e `zne_ibm.png`. |
 
 **Execução:** `python rodar.py 09 --enviar --computador ibm_fez` **envia jobs à IBM**, depois de você digitar a confirmação. Antes, `python rodar.py 09 --verificar --online` confere os circuitos sem enviar nada.
 
