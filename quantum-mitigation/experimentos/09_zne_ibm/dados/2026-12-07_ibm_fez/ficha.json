@@ -1,0 +1,3657 @@
+{
+  "experimento": "09_zne_ibm",
+  "pergunta": "A extrapolação a ruído zero aproxima o GHZ do ideal na IBM, com poucas portas?",
+  "computador": "ibm_fez",
+  "tipo": "ibm",
+  "data": "2026-12-07",
+  "enviado_utc": "2026-12-07T13:54:33.173994+00:00",
+  "job_id": "dcbbl6a47qes73bmf2ng",
+  "shots": 2000,
+  "semente": 42,
+  "opcoes": {
+    "dd": false,
+    "twirling_gates": false,
+    "twirling_measure": false,
+    "init_qubits": true,
+    "limite_segundos": null
+  },
+  "versoes": {
+    "numpy": "2.5.4",
+    "qiskit": "2.6.0",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.51.0"
+  },
+  "python": "3.12.10",
+  "ordem": [
+    "simples_5q_10110_Z_q0-1-2-3-4",
+    "simples_3q_111_Z_q0-1-2",
+    "simples_5q_01100_Z_q0-1-2-3-4",
+    "simples_5q_10010_Z_q0-1-2-3-4",
+    "simples_5q_00001_Z_q0-1-2-3-4",
+    "simples_5q_01011_Z_q0-1-2-3-4",
+    "simples_5q_10101_Z_q0-1-2-3-4",
+    "simples_3q_010_Z_q0-1-2",
+    "simples_3q_++-_X_q0-1-2_controle",
+    "simples_5q_11111_Z_q0-1-2-3-4_controle",
+    "ghz_3q_conectado_Z_f5",
+    "ghz_5q_conectado_X_f5",
+    "simples_3q_111_Z_q0-1-2_controle",
+    "simples_5q_10011_Z_q0-1-2-3-4",
+    "simples_5q_10111_Z_q0-1-2-3-4",
+    "simples_5q_11001_Z_q0-1-2-3-4",
+    "simples_5q_11111_Z_q0-1-2-3-4",
+    "simples_5q_01110_Z_q0-1-2-3-4",
+    "simples_3q_100_Z_q0-1-2",
+    "simples_3q_001_Z_q0-1-2",
+    "ghz_3q_conectado_Z",
+    "simples_3q_110_Z_q0-1-2",
+    "simples_3q_000_Z_q0-1-2",
+    "ghz_5q_conectado_X_f3",
+    "simples_5q_10100_Z_q0-1-2-3-4",
+    "simples_5q_01001_Z_q0-1-2-3-4",
+    "simples_5q_11010_Z_q0-1-2-3-4",
+    "simples_5q_10001_Z_q0-1-2-3-4",
+    "simples_5q_+++++_X_q0-1-2-3-4_controle",
+    "simples_5q_00011_Z_q0-1-2-3-4",
+    "simples_3q_000_Z_q0-1-2_controle",
+    "simples_5q_01111_Z_q0-1-2-3-4",
+    "simples_5q_01010_Z_q0-1-2-3-4",
+    "ghz_5q_conectado_X",
+    "simples_5q_11100_Z_q0-1-2-3-4",
+    "simples_5q_11000_Z_q0-1-2-3-4",
+    "simples_5q_00100_Z_q0-1-2-3-4",
+    "ghz_3q_conectado_X_f3",
+    "simples_3q_101_Z_q0-1-2",
+    "simples_5q_00000_Z_q0-1-2-3-4",
+    "simples_5q_00000_Z_q0-1-2-3-4_controle",
+    "simples_5q_00101_Z_q0-1-2-3-4",
+    "simples_3q_011_Z_q0-1-2",
+    "simples_5q_++++-_X_q0-1-2-3-4_controle",
+    "simples_5q_10000_Z_q0-1-2-3-4",
+    "simples_5q_01101_Z_q0-1-2-3-4",
+    "simples_5q_11101_Z_q0-1-2-3-4",
+    "ghz_5q_conectado_Z",
+    "ghz_3q_conectado_X_f5",
+    "ghz_3q_conectado_X",
+    "simples_5q_00110_Z_q0-1-2-3-4",
+    "ghz_3q_conectado_Z_f3",
+    "simples_5q_01000_Z_q0-1-2-3-4",
+    "simples_3q_+++_X_q0-1-2_controle",
+    "ghz_5q_conectado_Z_f5",
+    "simples_5q_11110_Z_q0-1-2-3-4",
+    "simples_5q_11011_Z_q0-1-2-3-4",
+    "ghz_5q_conectado_Z_f3",
+    "simples_5q_00111_Z_q0-1-2-3-4",
+    "simples_5q_00010_Z_q0-1-2-3-4"
+  ],
+  "tecnicas": [
+    "leitura",
+    "zne"
+  ],
+  "itens": [
+    {
+      "nome": "ghz_5q_conectado_Z",
+      "item": {
+        "variante": "conectado",
+        "base": "Z",
+        "fator": 1,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 13,
+        "operacoes": {
+          "rz": 18,
+          "sx": 9,
+          "measure": 5,
+          "cz": 4,
+          "barrier": 1
+        },
+        "portas_2q": 4,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_5q_conectado_Z_f3",
+      "item": {
+        "variante": "conectado",
+        "base": "Z",
+        "fator": 3,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 37,
+        "operacoes": {
+          "rz": 54,
+          "sx": 27,
+          "cz": 12,
+          "measure": 5,
+          "barrier": 3
+        },
+        "portas_2q": 12,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_5q_conectado_Z_f5",
+      "item": {
+        "variante": "conectado",
+        "base": "Z",
+        "fator": 5,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 61,
+        "operacoes": {
+          "rz": 90,
+          "sx": 45,
+          "cz": 20,
+          "barrier": 5,
+          "measure": 5
+        },
+        "portas_2q": 20,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_5q_conectado_X",
+      "item": {
+        "variante": "conectado",
+        "base": "X",
+        "fator": 1,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 16,
+        "operacoes": {
+          "rz": 28,
+          "sx": 14,
+          "measure": 5,
+          "cz": 4,
+          "barrier": 1
+        },
+        "portas_2q": 4,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_5q_conectado_X_f3",
+      "item": {
+        "variante": "conectado",
+        "base": "X",
+        "fator": 3,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 40,
+        "operacoes": {
+          "rz": 64,
+          "sx": 32,
+          "cz": 12,
+          "measure": 5,
+          "barrier": 3
+        },
+        "portas_2q": 12,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_5q_conectado_X_f5",
+      "item": {
+        "variante": "conectado",
+        "base": "X",
+        "fator": 5,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 64,
+        "operacoes": {
+          "rz": 100,
+          "sx": 50,
+          "cz": 20,
+          "barrier": 5,
+          "measure": 5
+        },
+        "portas_2q": 20,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00000_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 1,
+        "operacoes": {
+          "measure": 5,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00001_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00001",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00010_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00010",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00011_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00011",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00100_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00100",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00101_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00101",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00110_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00110",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00111_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "00111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01000_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01001_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01001",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01010_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01010",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01011_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01011",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01100_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01100",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01101_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01101",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01110_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01110",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_01111_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "01111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 4,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10000_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10001_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10001",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10010_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10010",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10011_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10011",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10100_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10100",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10101_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10101",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10110_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10110",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_10111_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "10111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 4,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11000_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11001_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11001",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11010_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11010",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11011_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11011",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 4,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11100_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11100",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11101_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11101",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 4,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11110_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11110",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 5,
+          "x": 4,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11111_Z_q0-1-2-3-4",
+      "item": {
+        "variante": "11111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "x": 5,
+          "measure": 5,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_00000_Z_q0-1-2-3-4_controle",
+      "item": {
+        "variante": "00000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 1,
+        "operacoes": {
+          "measure": 5,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_11111_Z_q0-1-2-3-4_controle",
+      "item": {
+        "variante": "11111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "x": 5,
+          "measure": 5,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_+++++_X_q0-1-2-3-4_controle",
+      "item": {
+        "variante": "+++++",
+        "base": "X",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 7,
+        "operacoes": {
+          "rz": 20,
+          "sx": 10,
+          "measure": 5,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_5q_++++-_X_q0-1-2-3-4_controle",
+      "item": {
+        "variante": "++++-",
+        "base": "X",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 5
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 7,
+        "operacoes": {
+          "rz": 20,
+          "sx": 10,
+          "measure": 5,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_3q_conectado_Z",
+      "item": {
+        "variante": "conectado",
+        "base": "Z",
+        "fator": 1,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 12,
+        "operacoes": {
+          "rz": 10,
+          "sx": 5,
+          "measure": 3,
+          "cz": 2,
+          "barrier": 1
+        },
+        "portas_2q": 2,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_3q_conectado_Z_f3",
+      "item": {
+        "variante": "conectado",
+        "base": "Z",
+        "fator": 3,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 34,
+        "operacoes": {
+          "rz": 30,
+          "sx": 15,
+          "cz": 6,
+          "barrier": 3,
+          "measure": 3
+        },
+        "portas_2q": 6,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_3q_conectado_Z_f5",
+      "item": {
+        "variante": "conectado",
+        "base": "Z",
+        "fator": 5,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 56,
+        "operacoes": {
+          "rz": 50,
+          "sx": 25,
+          "cz": 10,
+          "barrier": 5,
+          "measure": 3
+        },
+        "portas_2q": 10,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_3q_conectado_X",
+      "item": {
+        "variante": "conectado",
+        "base": "X",
+        "fator": 1,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 15,
+        "operacoes": {
+          "rz": 16,
+          "sx": 8,
+          "measure": 3,
+          "cz": 2,
+          "barrier": 1
+        },
+        "portas_2q": 2,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_3q_conectado_X_f3",
+      "item": {
+        "variante": "conectado",
+        "base": "X",
+        "fator": 3,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 37,
+        "operacoes": {
+          "rz": 36,
+          "sx": 18,
+          "cz": 6,
+          "barrier": 3,
+          "measure": 3
+        },
+        "portas_2q": 6,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "ghz_3q_conectado_X_f5",
+      "item": {
+        "variante": "conectado",
+        "base": "X",
+        "fator": 5,
+        "qubits": null,
+        "raiz": null,
+        "regiao": [
+          0,
+          1,
+          2
+        ],
+        "rotulo": null,
+        "circuito": "ghz",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "roteamento": "none",
+      "compilado": {
+        "profundidade": 59,
+        "operacoes": {
+          "rz": 56,
+          "sx": 28,
+          "cz": 10,
+          "barrier": 5,
+          "measure": 3
+        },
+        "portas_2q": 10,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_000_Z_q0-1-2",
+      "item": {
+        "variante": "000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 1,
+        "operacoes": {
+          "measure": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_001_Z_q0-1-2",
+      "item": {
+        "variante": "001",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 3,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_010_Z_q0-1-2",
+      "item": {
+        "variante": "010",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 3,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_011_Z_q0-1-2",
+      "item": {
+        "variante": "011",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 3,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_100_Z_q0-1-2",
+      "item": {
+        "variante": "100",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 3,
+          "x": 1,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_101_Z_q0-1-2",
+      "item": {
+        "variante": "101",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 3,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_110_Z_q0-1-2",
+      "item": {
+        "variante": "110",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "measure": 3,
+          "x": 2,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_111_Z_q0-1-2",
+      "item": {
+        "variante": "111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": null,
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "x": 3,
+          "measure": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_000_Z_q0-1-2_controle",
+      "item": {
+        "variante": "000",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 1,
+        "operacoes": {
+          "measure": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_111_Z_q0-1-2_controle",
+      "item": {
+        "variante": "111",
+        "base": "Z",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 2,
+        "operacoes": {
+          "x": 3,
+          "measure": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_+++_X_q0-1-2_controle",
+      "item": {
+        "variante": "+++",
+        "base": "X",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 7,
+        "operacoes": {
+          "rz": 12,
+          "sx": 6,
+          "measure": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nome": "simples_3q_++-_X_q0-1-2_controle",
+      "item": {
+        "variante": "++-",
+        "base": "X",
+        "fator": 1,
+        "qubits": [
+          0,
+          1,
+          2
+        ],
+        "raiz": null,
+        "regiao": null,
+        "rotulo": "controle",
+        "circuito": "simples",
+        "n": 3
+      },
+      "qubits_fisicos": [
+        0,
+        1,
+        2
+      ],
+      "arestas": null,
+      "roteamento": null,
+      "compilado": {
+        "profundidade": 7,
+        "operacoes": {
+          "rz": 12,
+          "sx": 6,
+          "measure": 3,
+          "barrier": 1
+        },
+        "portas_2q": 0,
+        "mapa_medidas": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    }
+  ]
+}
